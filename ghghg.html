@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🏪 Teknologi Ritel Digital — BisRit XI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #EEF2FF;
+  --card: #FFFFFF;
+  --primary: #4F46E5;
+  --primary-dk: #3730A3;
+  --primary-lt: #E0E7FF;
+  --purple: #7C3AED;
+  --amber: #F59E0B;
+  --orange: #F97316;
+  --teal: #0D9488;
+  --green: #10B981;
+  --red: #EF4444;
+  --text: #1E1B4B;
+  --muted: #6B7280;
+  --border: #C7D2FE;
+  --sh: 0 4px 20px rgba(79,70,229,.12);
+  --sh-lg: 0 8px 36px rgba(79,70,229,.2);
+  --r: 16px;
+  --r-sm: 10px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+/* ── CONFETTI ── */
+#confetti-canvas { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
+
+/* ── XP TOAST ── */
+.xp-toast {
+  position:fixed; top:76px; right:14px; background:linear-gradient(135deg,#7C3AED,#4F46E5);
+  color:#fff; padding:10px 18px; border-radius:24px; font-weight:800; font-size:.88rem;
+  z-index:999; opacity:0; transform:translateY(-16px) scale(.85);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1); pointer-events:none;
+  box-shadow:0 6px 20px rgba(79,70,229,.45);
+}
+.xp-toast.show { opacity:1; transform:translateY(0) scale(1); }
+
+/* ── HEADER ── */
+.hdr {
+  position:sticky; top:0; z-index:200;
+  background:rgba(255,255,255,.93); backdrop-filter:blur(14px);
+  padding:10px 16px; display:flex; align-items:center; gap:10px;
+  border-bottom:2px solid var(--border);
+}
+.hdr-logo { font-size:.82rem; font-weight:800; color:var(--primary); white-space:nowrap; }
+.xp-wrap { flex:1; display:flex; align-items:center; gap:7px; }
+.xp-lbl { font-size:.7rem; font-weight:700; color:var(--purple); }
+.xp-bg { flex:1; height:9px; background:var(--primary-lt); border-radius:5px; overflow:hidden; }
+.xp-fill { height:100%; background:linear-gradient(90deg,var(--purple),var(--primary)); border-radius:5px; width:0; transition:width .7s cubic-bezier(.34,1.56,.64,1); }
+.xp-num { font-size:.72rem; font-weight:800; color:var(--primary); white-space:nowrap; }
+
+/* ── NAV TABS ── */
+.nav-tabs {
+  display:flex; gap:4px; padding:8px 14px; overflow-x:auto; background:#fff;
+  border-bottom:1px solid var(--border); scrollbar-width:none; position:sticky; top:52px; z-index:199;
+}
+.nav-tabs::-webkit-scrollbar { display:none; }
+.ntab {
+  flex-shrink:0; font-size:.7rem; font-weight:700; color:var(--muted);
+  padding:5px 12px; border-radius:20px; cursor:pointer;
+  transition:all .2s; white-space:nowrap; text-decoration:none;
+}
+.ntab:hover, .ntab.active { background:var(--primary); color:#fff; }
+
+/* ── HERO ── */
+.hero {
+  min-height:95vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  padding:40px 22px; position:relative; overflow:hidden;
+  background:linear-gradient(150deg,#1e1b4b 0%,#312e81 35%,#4f46e5 65%,#7c3aed 100%);
+}
+.hero::before {
+  content:''; position:absolute; width:380px; height:380px;
+  background:rgba(255,255,255,.05); border-radius:50%; top:-130px; right:-120px;
+}
+.hero::after {
+  content:''; position:absolute; width:260px; height:260px;
+  background:rgba(245,158,11,.07); border-radius:50%; bottom:-80px; left:-80px;
+}
+.hero-badge {
+  display:inline-block; background:rgba(255,255,255,.14); color:#fff;
+  padding:6px 18px; border-radius:24px; font-size:.78rem; font-weight:700;
+  margin-bottom:20px; border:1px solid rgba(255,255,255,.25);
+  animation:fadeUp .6s ease both;
+}
+.hero h1 {
+  font-size:clamp(2rem,9vw,3.2rem); font-weight:800; color:#fff; line-height:1.12;
+  margin-bottom:14px; animation:fadeUp .7s ease both;
+}
+.hero h1 .hl {
+  background:linear-gradient(90deg,#FCD34D,#F97316);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.hero-sub { color:rgba(255,255,255,.76); font-size:.97rem; max-width:360px; margin:0 auto 30px; line-height:1.65; animation:fadeUp .8s ease both; }
+.hero-mini { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:30px; animation:fadeUp .9s ease both; }
+.hero-chip {
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2);
+  border-radius:12px; padding:12px 14px; display:flex; flex-direction:column;
+  align-items:center; gap:4px;
+}
+.hero-chip .hi { font-size:1.5rem; animation:float 3s ease-in-out infinite; }
+.hero-chip .hl2 { font-size:.68rem; color:rgba(255,255,255,.7); font-weight:700; }
+.btn-hero {
+  display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(135deg,#F59E0B,#F97316); color:#fff;
+  font-weight:800; font-size:1rem; padding:15px 34px; border-radius:14px;
+  border:none; cursor:pointer; text-decoration:none;
+  transition:transform .2s, box-shadow .2s; animation:fadeUp 1s ease both;
+  box-shadow:0 6px 24px rgba(249,115,22,.45);
+}
+.btn-hero:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 10px 32px rgba(249,115,22,.55); }
+.hero-author { margin-top:22px; color:rgba(255,255,255,.45); font-size:.75rem; animation:fadeUp 1.1s ease both; }
+
+/* ── SECTION ── */
+.sec { padding:52px 20px; max-width:720px; margin:0 auto; }
+.sec-hdr { text-align:center; margin-bottom:32px; }
+.sec-badge {
+  display:inline-block; font-size:.68rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--primary); background:var(--primary-lt);
+  padding:4px 12px; border-radius:20px; margin-bottom:10px;
+}
+.sec h2 { font-size:1.6rem; font-weight:800; line-height:1.2; margin-bottom:8px; }
+.sec-desc { color:var(--muted); font-size:.88rem; line-height:1.65; }
+
+/* ── CARD ── */
+.card { background:#fff; border-radius:var(--r); padding:20px; box-shadow:var(--sh); border:1px solid var(--border); }
+
+/* ── FLIP CARDS ── */
+.flip-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.flip-wrap { height:190px; perspective:1000px; cursor:pointer; }
+.flip-inner { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.4,.2,.2,1); }
+.flip-wrap.flipped .flip-inner { transform:rotateY(180deg); }
+.flip-f, .flip-b {
+  position:absolute; width:100%; height:100%; backface-visibility:hidden;
+  border-radius:var(--r); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; padding:16px; text-align:center; gap:6px;
+}
+.flip-f { color:#fff; }
+.flip-b { background:#fff; border:2px solid var(--primary); transform:rotateY(180deg); color:var(--text); }
+.flip-f .fi { font-size:1.9rem; }
+.flip-f .fl { font-size:.85rem; font-weight:700; }
+.flip-f .fh { font-size:.68rem; opacity:.65; margin-top:4px; }
+.flip-b .bt { font-size:.75rem; font-weight:800; color:var(--primary); }
+.flip-b .bd { font-size:.74rem; line-height:1.55; color:var(--muted); }
+.flip-b .be { font-size:.7rem; background:var(--primary-lt); color:var(--primary); padding:4px 10px; border-radius:20px; font-weight:700; }
+
+/* ── FACT CARDS ── */
+.fact-cards { display:flex; flex-direction:column; gap:12px; }
+.fc {
+  background:#fff; border-radius:var(--r); padding:16px 18px; box-shadow:var(--sh);
+  border:2px solid transparent; cursor:pointer; transition:all .3s ease;
+  display:flex; align-items:flex-start; gap:14px;
+}
+.fc.learned { border-color:var(--green); background:linear-gradient(135deg,#ecfdf5,#f0fdf4); }
+.fc-num {
+  min-width:32px; height:32px; border-radius:50%; background:var(--primary-lt);
+  color:var(--primary); font-weight:800; font-size:.78rem;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  transition:all .3s;
+}
+.fc.learned .fc-num { background:var(--green); color:#fff; }
+.fc-txt { font-size:.87rem; line-height:1.62; }
+
+/* ── PROGRESS BAR ── */
+.prog-wrap { margin-top:18px; background:#fff; border-radius:var(--r); padding:16px; box-shadow:var(--sh); }
+.prog-lbl { font-size:.78rem; font-weight:700; color:var(--muted); margin-bottom:8px; }
+.prog-bg { height:10px; background:var(--primary-lt); border-radius:5px; overflow:hidden; }
+.prog-fill { height:100%; background:linear-gradient(90deg,var(--green),#34d399); border-radius:5px; transition:width .5s ease; }
+.prog-txt { font-size:.74rem; color:var(--muted); margin-top:6px; text-align:right; }
+
+/* ── SORT GAME ── */
+.game-box { margin-top:24px; }
+.game-title { font-size:1rem; font-weight:800; margin-bottom:4px; }
+.game-hint { font-size:.8rem; color:var(--muted); margin-bottom:14px; }
+.source-pool {
+  display:flex; flex-wrap:wrap; gap:8px; min-height:56px;
+  padding:12px; background:var(--primary-lt); border-radius:var(--r-sm); margin-bottom:14px;
+  border:2px dashed var(--border);
+}
+.sort-chip {
+  display:inline-flex; align-items:center; gap:5px; background:#fff;
+  border:2px solid var(--border); border-radius:24px; padding:7px 13px;
+  font-size:.8rem; font-weight:700; cursor:grab; user-select:none;
+  touch-action:none; transition:transform .15s, box-shadow .15s;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.sort-chip:hover { transform:scale(1.05); box-shadow:0 4px 14px rgba(0,0,0,.12); }
+.sort-chip.dragging { opacity:.4; transform:scale(.92); }
+.sort-chip.correct { background:#ecfdf5; border-color:var(--green); }
+.sort-chip.wrong { background:#fef2f2; border-color:var(--red); animation:shake .4s ease; }
+
+.zone-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.zone {
+  border:2px dashed var(--border); border-radius:var(--r-sm); padding:12px;
+  min-height:90px; transition:background .2s, border-color .2s; background:#fff;
+}
+.zone.over { background:var(--primary-lt); border-color:var(--primary); }
+.zone-lbl { font-size:.7rem; font-weight:800; color:var(--muted); margin-bottom:8px; display:block; text-transform:uppercase; letter-spacing:.05em; }
+.zone-chips { display:flex; flex-wrap:wrap; gap:6px; }
+
+/* ── REORDER ── */
+.reorder-list { display:flex; flex-direction:column; gap:9px; min-height:50px; }
+.ro-item {
+  background:#fff; border-radius:var(--r-sm); padding:13px 15px;
+  box-shadow:var(--sh); border:2px solid var(--border); cursor:grab;
+  user-select:none; touch-action:none; display:flex; align-items:center; gap:11px;
+  transition:transform .15s, box-shadow .15s, border-color .3s; position:relative;
+}
+.ro-item:hover { box-shadow:var(--sh-lg); transform:translateY(-1px); }
+.ro-item.dragging { opacity:.45; transform:scale(.97); }
+.ro-item.correct { border-color:var(--green); background:linear-gradient(135deg,#ecfdf5,#f0fdf4); }
+.ro-item.wrong { border-color:var(--red); background:#fef2f2; animation:shake .4s ease; }
+.ro-hdl { font-size:1.1rem; opacity:.45; }
+.ro-num { font-weight:800; color:var(--primary); font-size:1rem; min-width:22px; }
+.ro-ico { font-size:1.25rem; }
+.ro-txt { flex:1; }
+.ro-ttl { font-size:.87rem; font-weight:700; }
+.ro-dsc { font-size:.72rem; color:var(--muted); margin-top:2px; }
+
+/* ── PAK JOKO ── */
+.joko-stage {
+  background:linear-gradient(135deg,#fffbeb,#fff7ed); border:2px solid #fde68a;
+  border-radius:var(--r); padding:22px; text-align:center; margin-bottom:18px;
+}
+.j-ava { font-size:4rem; display:block; margin-bottom:8px; }
+.j-name { font-weight:800; font-size:1rem; }
+.j-status { font-size:.8rem; color:var(--muted); margin-top:4px; min-height:36px; }
+.j-stats { display:flex; justify-content:center; gap:20px; margin:14px 0; }
+.j-s-val { font-size:1.2rem; font-weight:800; color:var(--primary); }
+.j-s-lbl { font-size:.68rem; color:var(--muted); }
+.j-omzet { background:linear-gradient(135deg,var(--primary),var(--purple)); border-radius:var(--r-sm); color:#fff; padding:12px; }
+.j-o-lbl { font-size:.72rem; opacity:.8; }
+.j-o-val { font-size:1.5rem; font-weight:800; margin-top:2px; transition:all .4s; }
+
+.tool-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.tool-btn {
+  background:#fff; border:2px solid var(--border); border-radius:var(--r-sm);
+  padding:14px 12px; cursor:pointer; transition:all .3s; display:flex;
+  flex-direction:column; align-items:center; gap:6px; text-align:center;
+}
+.tool-btn:hover:not(.used) { border-color:var(--primary); transform:scale(1.03); box-shadow:var(--sh); }
+.tool-btn.used { background:linear-gradient(135deg,#ecfdf5,#f0fdf4); border-color:var(--green); pointer-events:none; }
+.tool-btn .t-ico { font-size:1.7rem; }
+.tool-btn .t-name { font-size:.75rem; font-weight:700; }
+.tool-btn .t-eff { font-size:.67rem; color:var(--muted); }
+.tool-btn.used .t-name { color:var(--green); }
+
+/* ── BUTTONS ── */
+.btn-check {
+  display:block; width:100%; margin-top:14px;
+  background:linear-gradient(135deg,var(--primary),var(--purple)); color:#fff;
+  font-weight:800; font-size:.93rem; padding:14px; border-radius:var(--r-sm);
+  border:none; cursor:pointer; transition:transform .2s;
+}
+.btn-check:hover { transform:translateY(-2px); }
+.btn-reset {
+  display:block; width:100%; margin-top:8px; background:#fff;
+  color:var(--primary); font-weight:700; font-size:.82rem; padding:10px;
+  border-radius:var(--r-sm); border:2px solid var(--primary); cursor:pointer;
+  transition:background .2s;
+}
+.btn-reset:hover { background:var(--primary-lt); }
+
+/* ── BANNERS ── */
+.banner { display:none; border-radius:var(--r-sm); padding:14px 16px; margin-top:12px; font-weight:700; font-size:.87rem; }
+.banner.show { display:block; animation:fadeUp .4s ease; }
+.banner-ok { background:linear-gradient(135deg,var(--green),#34d399); color:#fff; }
+.banner-err { background:linear-gradient(135deg,var(--red),#f97316); color:#fff; }
+.banner-warn { background:linear-gradient(135deg,var(--amber),#f97316); color:#fff; }
+
+/* ── QUIZ ── */
+.quiz-shell { background:#fff; border-radius:var(--r); padding:24px; box-shadow:var(--sh-lg); }
+.q-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.q-prog-txt { font-size:.78rem; font-weight:700; color:var(--muted); }
+.q-timer {
+  width:46px; height:46px; border-radius:50%; border:3px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:.9rem; color:var(--primary); transition:all .3s;
+}
+.q-timer.warn { border-color:var(--amber); color:var(--amber); }
+.q-timer.danger { border-color:var(--red); color:var(--red); animation:pulse .5s ease infinite; }
+.q-pbar-bg { height:7px; background:var(--primary-lt); border-radius:4px; margin-bottom:18px; overflow:hidden; }
+.q-pbar { height:100%; background:linear-gradient(90deg,var(--primary),var(--purple)); transition:width .35s ease; }
+.q-txt { font-size:.97rem; font-weight:700; line-height:1.55; min-height:56px; margin-bottom:18px; }
+.q-opts { display:flex; flex-direction:column; gap:9px; }
+.q-opt {
+  background:var(--bg); border:2px solid var(--border); border-radius:var(--r-sm);
+  padding:13px 15px; cursor:pointer; font-size:.87rem; font-weight:600; color:var(--text);
+  display:flex; align-items:center; gap:10px; transition:all .2s; text-align:left;
+  width:100%;
+}
+.q-opt:hover:not(:disabled) { border-color:var(--primary); background:var(--primary-lt); }
+.q-opt.ok { background:#ecfdf5; border-color:var(--green); color:var(--green); }
+.q-opt.bad { background:#fef2f2; border-color:var(--red); color:var(--red); animation:shake .4s ease; }
+.q-opt.rev { background:#ecfdf5; border-color:var(--green); color:var(--green); }
+.opt-ltr {
+  min-width:28px; height:28px; border-radius:50%; background:#fff;
+  border:2px solid currentColor; display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:.75rem; flex-shrink:0;
+}
+.q-start { text-align:center; padding:20px 10px; }
+.q-start h3 { font-size:1.2rem; font-weight:800; margin-bottom:8px; }
+.q-start p { color:var(--muted); font-size:.84rem; margin-bottom:18px; }
+.q-start-stats { display:flex; justify-content:center; gap:20px; margin:14px 0; }
+.qss-v { font-size:1.35rem; font-weight:800; color:var(--primary); }
+.qss-l { font-size:.7rem; color:var(--muted); }
+.q-result { text-align:center; padding:10px; }
+.r-emo { font-size:3.5rem; display:block; margin-bottom:10px; }
+.r-score { font-size:2.2rem; font-weight:800; color:var(--primary); }
+.r-msg { color:var(--muted); font-size:.87rem; margin-top:8px 0 18px; padding:6px 0 20px; }
+.r-grid { display:flex; justify-content:center; gap:22px; margin:14px 0 20px; }
+.r-v { font-size:1.3rem; font-weight:800; color:var(--primary); }
+.r-l { font-size:.7rem; color:var(--muted); }
+
+/* ── DIVIDER ── */
+.divider { height:2px; background:linear-gradient(90deg,transparent,var(--border),transparent); margin:0 20px; }
+
+/* ── REVEAL ── */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .6s ease,transform .6s ease; }
+.reveal.vis { opacity:1; transform:translateY(0); }
+
+/* ── FOOTER ── */
+.footer { text-align:center; padding:36px 20px; color:var(--muted); font-size:.8rem; background:#fff; border-top:1px solid var(--border); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)} }
+@keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)} }
+@keyframes shake { 0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)} }
+@keyframes pulse { 0%,100%{transform:scale(1)}50%{transform:scale(1.06)} }
+@keyframes pop { 0%,100%{transform:scale(1)}40%{transform:scale(1.18)} }
+
+/* ── RESPONSIVE ── */
+@media(max-width:440px) {
+  .zone-grid { grid-template-columns:1fr; }
+}
+
+:root{
+  --bg:#0B1120;
+  --card:rgba(15,23,42,.75);
+
+  --primary:#8B5CF6;
+  --primary-dk:#7C3AED;
+  --primary-lt:#C4B5FD;
+
+  --purple:#A855F7;
+  --amber:#FBBF24;
+  --orange:#FB923C;
+  --teal:#2DD4BF;
+  --green:#22C55E;
+  --red:#F87171;
+
+  --text:#F8FAFC;
+  --muted:#94A3B8;
+  --border:rgba(255,255,255,.08);
+
+  --glass:rgba(255,255,255,.05);
+  --glass-border:rgba(255,255,255,.12);
+
+  --neon:
+    0 0 10px rgba(139,92,246,.6),
+    0 0 20px rgba(139,92,246,.35),
+    0 0 40px rgba(139,92,246,.2);
+}
+
+/* BACKGROUND */
+
+body{
+  background:
+    radial-gradient(circle at 10% 20%,
+      rgba(139,92,246,.18),
+      transparent 30%),
+
+    radial-gradient(circle at 90% 80%,
+      rgba(99,102,241,.18),
+      transparent 30%),
+
+    linear-gradient(
+      135deg,
+      #020617,
+      #0F172A,
+      #111827
+    );
+
+  color:var(--text);
+  background-size:200% 200%;
+  animation:bgMove 18s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* HEADER */
+
+.hdr{
+  background:rgba(11,17,32,.82) !important;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(139,92,246,.25);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.hdr-logo{
+  color:#C4B5FD !important;
+  text-shadow:0 0 15px rgba(139,92,246,.6);
+}
+
+/* NAVBAR */
+
+.nav-tabs{
+  background:rgba(15,23,42,.65);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.ntab{
+  color:#CBD5E1;
+  transition:.3s;
+}
+
+.ntab:hover,
+.ntab.active{
+  color:white;
+  text-shadow:0 0 12px rgba(139,92,246,.8);
+}
+
+/* GLASS CARD */
+
+.card,
+.fc,
+.prog-wrap,
+.flip-b,
+.zone,
+.ro-item,
+.quiz-wrap,
+.result-card{
+  background:rgba(15,23,42,.72) !important;
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+      0 8px 30px rgba(0,0,0,.35),
+      inset 0 1px rgba(255,255,255,.05);
+
+  color:var(--text);
+}
+
+/* HOVER */
+
+.card:hover,
+.fc:hover,
+.flip-wrap:hover{
+  transform:translateY(-5px);
+
+  box-shadow:
+      0 20px 40px rgba(0,0,0,.45),
+      0 0 25px rgba(139,92,246,.25);
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(139,92,246,.12),
+      transparent 70%
+    );
+
+  pointer-events:none;
+}
+
+.hero h1{
+  color:white;
+
+  text-shadow:
+    0 0 15px rgba(139,92,246,.65),
+    0 0 35px rgba(139,92,246,.3);
+}
+
+.hl{
+  color:#C4B5FD;
+}
+
+.hero-sub,
+.hero-author,
+.sec-desc{
+  color:#CBD5E1 !important;
+}
+
+/* BUTTON */
+
+.btn-hero,
+button{
+  background:
+    linear-gradient(
+      135deg,
+      #8B5CF6,
+      #6366F1
+    ) !important;
+
+  color:white !important;
+  border:none !important;
+
+  box-shadow:var(--neon);
+
+  transition:.3s ease;
+}
+
+.btn-hero:hover,
+button:hover{
+  transform:translateY(-3px) scale(1.03);
+
+  box-shadow:
+    0 0 20px #8B5CF6,
+    0 0 40px #8B5CF6,
+    0 0 70px rgba(139,92,246,.7);
+}
+
+/* SECTION */
+
+.sec-badge{
+  background:rgba(139,92,246,.15);
+  color:#DDD6FE;
+  border:1px solid rgba(139,92,246,.35);
+}
+
+.sec h2{
+  color:white;
+
+  text-shadow:
+    0 0 10px rgba(139,92,246,.5);
+}
+
+/* XP BAR */
+
+.xp-bg,
+.prog-bg{
+  background:#1E293B;
+}
+
+.xp-fill,
+.prog-fill{
+  background:
+    linear-gradient(
+      90deg,
+      #8B5CF6,
+      #A855F7
+    );
+
+  box-shadow:var(--neon);
+}
+
+/* DIVIDER */
+
+.divider{
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(139,92,246,.6),
+      transparent
+    );
+}
+
+/* PAK JOKO */
+
+.joko-stage{
+  background:
+    linear-gradient(
+      135deg,
+      rgba(139,92,246,.15),
+      rgba(79,70,229,.15)
+    ) !important;
+
+  border:1px solid rgba(139,92,246,.25);
+
+  box-shadow:
+      0 0 25px rgba(139,92,246,.15),
+      inset 0 0 20px rgba(139,92,246,.08);
+}
+
+/* QUIZ */
+
+.q-opt{
+  background:#1E293B !important;
+  color:white !important;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.q-opt:hover{
+  border-color:#8B5CF6;
+  box-shadow:0 0 20px rgba(139,92,246,.25);
+}
+
+/* FOOTER */
+
+footer{
+  background:#020617 !important;
+  color:#94A3B8 !important;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#0F172A;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#7C3AED;
+  border-radius:999px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#A855F7;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal{
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+/* ===== FIX MINI GAME DARK MODE ===== */
+
+/* Game Sortir */
+.zone,
+.source-pool,
+.zone-chips{
+  background:#111827 !important;
+  color:#F8FAFC !important;
+}
+
+.zone-lbl{
+  color:#C4B5FD !important;
+}
+
+.sort-chip{
+  background:#1E293B !important;
+  color:#F8FAFC !important;
+  border:1px solid #374151 !important;
+}
+
+/* Susun Transaksi */
+.ro-item{
+  background:#1E293B !important;
+  color:#F8FAFC !important;
+}
+
+.ro-ttl{
+  color:#F8FAFC !important;
+}
+
+.ro-dsc{
+  color:#CBD5E1 !important;
+}
+
+/* Pak Joko */
+.tool-btn{
+  background:#1E293B !important;
+  color:#F8FAFC !important;
+  border:1px solid #374151 !important;
+}
+
+.tool-btn .t-name{
+  color:#F8FAFC !important;
+}
+
+.tool-btn .t-eff{
+  color:#CBD5E1 !important;
+}
+
+/* Quiz */
+.quiz-shell{
+  background:#111827 !important;
+  color:#F8FAFC !important;
+}
+
+.q-txt,
+.q-prog-txt,
+.q-start h3,
+.q-result,
+.r-score{
+  color:#F8FAFC !important;
+}
+
+.q-start p,
+.r-msg,
+.r-l{
+  color:#CBD5E1 !important;
+}
+
+.q-opt{
+  background:#1E293B !important;
+  color:#F8FAFC !important;
+  border:1px solid #374151 !important;
+}
+
+.q-opt:hover{
+  background:#312E81 !important;
+}
+
+.opt-ltr{
+  background:#312E81 !important;
+  color:#FFFFFF !important;
+}
+
+/* Tombol reset */
+.btn-reset{
+  background:#1E293B !important;
+  color:#F8FAFC !important;
+  border:1px solid #6366F1 !important;
+}
+
+.btn-reset:hover{
+  background:#312E81 !important;
+}
+
+/* Hasil kuis */
+.q-result,
+.r-grid{
+  color:#F8FAFC !important;
+}
+.cursor-glow{
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    pointer-events:none;
+
+    background:
+      radial-gradient(
+        circle,
+        rgba(139,92,246,.18),
+        transparent 70%
+      );
+
+    transform:translate(-50%,-50%);
+    z-index:0;
+}
+.card,
+.fc{
+  transform-style:preserve-3d;
+  transition:.2s ease;
+}
+
+@keyframes pulseXP{
+0%{transform:scale(1)}
+50%{transform:scale(1.15)}
+100%{transform:scale(1)}
+}
+</style>
+</head>
+<div class="cursor-glow"></div>
+
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="xp-toast" id="xpToast">+0 XP ⭐</div>
+
+<!-- ══ STICKY HEADER ══ -->
+<header class="hdr" id="hdr">
+  <div class="hdr-logo">🏪 BisRit XI</div>
+  <div class="xp-wrap">
+    <span class="xp-lbl">XP</span>
+    <div class="xp-bg"><div class="xp-fill" id="xpFill"></div></div>
+    <span class="xp-num" id="xpNum">0</span>
+  </div>
+  <span style="font-size:1.1rem">🎯</span>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav class="nav-tabs" id="navBar">
+  <a class="ntab active" href="#home">🏠 Beranda</a>
+  <a class="ntab" href="#tujuan">🎯 Tujuan</a>
+  <a class="ntab" href="#fakta">📊 Fakta</a>
+  <a class="ntab" href="#pilar">🏛️ 4 Pilar</a>
+  <a class="ntab" href="#transaksi">⚙️ Transaksi</a>
+  <a class="ntab" href="#pakjoko">📦 Pak Joko</a>
+  <a class="ntab" href="#kuis">🧠 Kuis</a>
+</nav>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section class="hero" id="home">
+  <span class="hero-badge">📦 Kelas XI · Bisnis Ritel · Aktif & Interaktif</span>
+  <h1>Teknologi<br><span class="hl">Ritel Digital</span></h1>
+  <p class="hero-sub">Belajar e-commerce, social commerce &amp; omnichannel dengan cara yang seru — kamu akan <strong style="color:#FCD34D">banyak gerak, drag, klik, dan bermain!</strong></p>
+  <div class="hero-mini">
+    <div class="hero-chip"><span class="hi">✋</span><span class="hl2">Drag &amp; Drop</span></div>
+    <div class="hero-chip"><span class="hi">🃏</span><span class="hl2">Flip Card</span></div>
+    <div class="hero-chip"><span class="hi">🏪</span><span class="hl2">Simulator</span></div>
+    <div class="hero-chip"><span class="hi">🏆</span><span class="hl2">Raih XP</span></div>
+  </div>
+  <a href="#tujuan" class="btn-hero">Ayo Mulai Belajar 🚀</a>
+  <p class="hero-author">👤 Zaki Kelana Putra · 1707625114 · Perencanaan Pengajaran</p>
+</section>
+
+<!-- ══════════════════════ TUJUAN PEMBELAJARAN ══════════════════════ -->
+<section class="sec reveal" id="tujuan">
+  <div class="sec-hdr">
+    <span class="sec-badge">A · Tujuan Pembelajaran</span>
+    <h2>Apa yang Akan Kamu Kuasai? 🎯</h2>
+    <p class="sec-desc">Ketuk setiap kartu untuk membaliknya &amp; baca penjelasannya. Tiap kartu kamu ketuk = +5 XP!</p>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;border-left:4px solid var(--primary)">
+    <div style="font-size:1.3rem;margin-bottom:8px">🎯</div>
+    <div style="font-weight:800;font-size:.92rem;margin-bottom:6px">Capaian Pembelajaran</div>
+    <p style="font-size:.85rem;color:var(--muted);line-height:1.65">Peserta didik Kelas XI Bisnis Ritel dapat <strong style="color:var(--text)">menjelaskan pengertian teknologi ritel digital</strong> meliputi e-commerce, social commerce, dan omnichannel dengan benar setelah mengamati berbagai platform digital yang berkembang saat ini.</p>
+  </div>
+
+  <div style="font-size:.75rem;font-weight:700;color:var(--muted);text-align:center;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em">
+    👆 Ketuk kartu untuk membalik
+  </div>
+
+  <div class="flip-grid" id="prinsipGrid">
+    <div class="flip-wrap" onclick="flipCard(this,'prinsip',0)">
+      <div class="flip-inner">
+        <div class="flip-f" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)"><span class="fi">🔗</span><span class="fl">Relevan</span><span class="fh">Ketuk!</span></div>
+        <div class="flip-b"><div class="bt">Relevan</div><div class="bd">Dekat dengan kehidupan siswa yang sudah sering pakai Shopee, TikTok Shop, dan Instagram Shop sehari-hari.</div></div>
+      </div>
+    </div>
+    <div class="flip-wrap" onclick="flipCard(this,'prinsip',1)">
+      <div class="flip-inner">
+        <div class="flip-f" style="background:linear-gradient(135deg,#0D9488,#10B981)"><span class="fi">🌍</span><span class="fl">Kontekstual</span><span class="fh">Ketuk!</span></div>
+        <div class="flip-b"><div class="bt">Kontekstual</div><div class="bd">Menghubungkan teori ekonomi dengan aktivitas jual-beli nyata yang terjadi sehari-hari di sekitar kita.</div></div>
+      </div>
+    </div>
+    <div class="flip-wrap" onclick="flipCard(this,'prinsip',2)">
+      <div class="flip-inner">
+        <div class="flip-f" style="background:linear-gradient(135deg,#F97316,#F59E0B)"><span class="fi">📐</span><span class="fl">Sistematis</span><span class="fh">Ketuk!</span></div>
+        <div class="flip-b"><div class="bt">Sistematis</div><div class="bd">Dimulai dari pengertian, jenis, manfaat, hingga penerapan secara runtut dan terstruktur.</div></div>
+      </div>
+    </div>
+    <div class="flip-wrap" onclick="flipCard(this,'prinsip',3)">
+      <div class="flip-inner">
+        <div class="flip-f" style="background:linear-gradient(135deg,#DB2777,#9333EA)"><span class="fi">⚡</span><span class="fl">Aktual</span><span class="fh">Ketuk!</span></div>
+        <div class="flip-b"><div class="bt">Aktual</div><div class="bd">Membahas perkembangan ekonomi digital dan transformasi bisnis terkini di era internet Indonesia.</div></div>
+      </div>
+    </div>
+  </div>
+  <div id="prinsipDone" class="banner banner-ok">🎉 Semua prinsip sudah kamu baca! +20 XP Bonus!</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════ FAKTA & FENOMENA ══════════════════════ -->
+<section class="sec reveal" id="fakta">
+  <div class="sec-hdr">
+    <span class="sec-badge">B · Fakta &amp; Fenomena</span>
+    <h2>Fenomena Ritel Digital 📊</h2>
+    <p class="sec-desc">Ketuk tiap kartu fakta untuk menandainya <strong>sudah dipelajari</strong>. Selesaikan semuanya untuk XP!</p>
+  </div>
+  <div class="fact-cards">
+    <div class="fc" onclick="markFact(this,0)">
+      <div class="fc-num" id="fn0">1</div>
+      <div class="fc-txt"><strong>🔄 Pergeseran Budaya Belanja:</strong> Konsumen modern, terutama Generasi Z, lebih memilih membandingkan harga 5 toko sekaligus melalui layar ponsel dalam hitungan detik — tanpa harus ke mal.</div>
+    </div>
+    <div class="fc" onclick="markFact(this,1)">
+      <div class="fc-num" id="fn1">2</div>
+      <div class="fc-txt"><strong>🚀 Ledakan Pasar Digital:</strong> Indonesia adalah salah satu pasar ekonomi digital dengan pertumbuhan tercepat di Asia Tenggara. Shopee, Tokopedia, dan TikTok Shop telah menjadi "pasar baru" yang tidak pernah tidur 24 jam.</div>
+    </div>
+    <div class="fc" onclick="markFact(this,2)">
+      <div class="fc-num" id="fn2">3</div>
+      <div class="fc-txt"><strong>⚠️ Adaptasi atau Mati:</strong> Banyak pusat perbelanjaan konvensional sepi karena gagal bertransformasi. Toko fisik yang bertahan adalah mereka yang menyambungkan tokonya dengan sistem online.</div>
+    </div>
+    <div class="fc" onclick="markFact(this,3)">
+      <div class="fc-num" id="fn3">4</div>
+      <div class="fc-txt"><strong>💳 Ekosistem Cashless:</strong> Kehadiran QRIS, e-wallet (GoPay, OVO, DANA), serta fitur PayLater membuat transaksi ritel digital menjadi sangat instan dan minim hambatan psikologis.</div>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-lbl">📈 Fakta yang sudah dipelajari</div>
+    <div class="prog-bg"><div class="prog-fill" id="factBar" style="width:0%"></div></div>
+    <div class="prog-txt" id="factTxt">0 dari 4 fakta</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════ 4 PILAR ══════════════════════ -->
+<section class="sec reveal" id="pilar">
+  <div class="sec-hdr">
+    <span class="sec-badge">C · Konsep Utama</span>
+    <h2>4 Pilar Ritel Digital 🏛️</h2>
+    <p class="sec-desc">Ketuk kartu untuk mengetahui definisi dan contohnya. Lalu, mainkan game sortir di bawah!</p>
+  </div>
+
+  <div class="flip-grid" id="pilarGrid">
+    <div class="flip-wrap" style="height:210px" onclick="flipCard(this,'pilar',0)">
+      <div class="flip-inner">
+        <div class="flip-f" style="background:linear-gradient(135deg,#312E81,#4F46E5)"><span class="fi">💡</span><span class="fl" style="font-size:.8rem">Teknologi<br>Ritel Digital</span><span class="fh">Ketuk!</span></div>
+        <div class="flip-b"><div class="bt">Fondasi</div><div class="bd">Penggunaan TI &amp; internet untuk mengelola proses penjualan, pemasaran, dan pelayanan pelanggan agar lebih efisien.</div><div class="be">☁️ Kasir cloud Moka / Majoo</div></div>
+      </div>
+    </div>
+    <div class="flip-wrap" style="height:210px" onclick="flipCard(this,'pilar',1)">
+      <div class="flip-inner">
+        <div class="flip-f" style="background:linear-gradient(135deg,#0D9488,#10B981)"><span class="fi">🛒</span><span class="fl">E-Commerce</span><span class="fh">Ketuk!</span></div>
+        <div class="flip-b"><div class="bt">Marketplace Digital</div><div class="bd">Aktivitas jual-beli murni melalui platform yang didesain khusus sebagai pasar digital.</div><div class="be">🛍️ Shopee · Tokopedia · Lazada</div></div>
+      </div>
+    </div>
+    <div class="flip-wrap" style="height:210px" onclick="flipCard(this,'pilar',2)">
+      <div class="flip-inner">
+        <div class="flip-f" style="background:linear-gradient(135deg,#F97316,#F59E0B)"><span class="fi">📱</span><span class="fl">Social<br>Commerce</span><span class="fh">Ketuk!</span></div>
+        <div class="flip-b"><div class="bt">Belanja via Sosmed</div><div class="bd">Jual-beli yang memanfaatkan ekosistem media sosial dengan unsur hiburan, interaksi, dan konten.</div><div class="be">🎵 TikTok Shop · Instagram Shop</div></div>
+      </div>
+    </div>
+    <div class="flip-wrap" style="height:210px" onclick="flipCard(this,'pilar',3)">
+      <div class="flip-inner">
+        <div class="flip-f" style="background:linear-gradient(135deg,#DB2777,#9333EA)"><span class="fi">🔄</span><span class="fl">Omnichannel</span><span class="fh">Ketuk!</span></div>
+        <div class="flip-b"><div class="bt">Semua Saluran Terpadu</div><div class="bd">Menyatukan toko fisik, website, e-commerce, dan sosmed dalam satu sistem data yang sinkron.</div><div class="be">🏬 Beli di app → ambil di toko</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SORT GAME -->
+  <div class="game-box card" style="margin-top:24px;padding:20px" id="sortGame">
+    <div class="game-title">🎮 Mini Game: Sortir Platform!</div>
+    <div class="game-hint">Seret (atau ketuk 2x) setiap platform ke kotak kategorinya yang tepat!</div>
+    <div class="source-pool" id="pool"><!-- chips go here --></div>
+    <div class="zone-grid" id="zones">
+      <div class="zone" data-zone="ecom" id="zone-ecom">
+        <span class="zone-lbl">🛒 E-Commerce</span>
+        <div class="zone-chips" id="zc-ecom"></div>
+      </div>
+      <div class="zone" data-zone="social" id="zone-social">
+        <span class="zone-lbl">📱 Social Commerce</span>
+        <div class="zone-chips" id="zc-social"></div>
+      </div>
+      <div class="zone" data-zone="payment" id="zone-payment">
+        <span class="zone-lbl">💳 Pembayaran Digital</span>
+        <div class="zone-chips" id="zc-payment"></div>
+      </div>
+      <div class="zone" data-zone="cloud" id="zone-cloud">
+        <span class="zone-lbl">☁️ Kasir Cloud</span>
+        <div class="zone-chips" id="zc-cloud"></div>
+      </div>
+    </div>
+    <button class="btn-check" onclick="checkSort()">✅ Cek Jawaban Sortir</button>
+    <button class="btn-reset" onclick="resetSort()">🔄 Ulangi Game</button>
+    <div id="sortMsg" class="banner"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════ ALUR TRANSAKSI ══════════════════════ -->
+<section class="sec reveal" id="transaksi">
+  <div class="sec-hdr">
+    <span class="sec-badge">D · Prosedur</span>
+    <h2>Susun Alur Transaksi! ⚙️</h2>
+    <p class="sec-desc">Langkah-langkah ini sengaja <strong>diacak</strong>. Seret dan susun dari urutan yang benar (1 → 7)!</p>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <span style="font-size:.78rem;font-weight:700;color:var(--muted)">☰ Seret untuk mengurutkan</span>
+      <button onclick="shuffleSteps()" style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:.72rem;cursor:pointer;font-weight:700;color:var(--muted)">🔀 Acak Lagi</button>
+    </div>
+    <div class="reorder-list" id="stepList"><!-- filled by JS --></div>
+    <button class="btn-check" onclick="checkOrder()">✅ Cek Urutan</button>
+    <button class="btn-reset" onclick="resetOrder()">🔄 Reset</button>
+    <div id="orderMsg" class="banner"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════ PAK JOKO SIMULATOR ══════════════════════ -->
+<section class="sec reveal" id="pakjoko">
+  <div class="sec-hdr">
+    <span class="sec-badge">E · Studi Kasus</span>
+    <h2>Bantu Pak Joko Sukses! 👨‍🍳</h2>
+    <p class="sec-desc">Pak Joko punya usaha keripik singkong di Sukabumi. <strong>Klik tombol</strong> untuk memberinya alat digital satu per satu dan saksikan bisnisnya berkembang!</p>
+  </div>
+
+  <div class="joko-stage">
+    <span class="j-ava" id="jAva">👨‍🍳</span>
+    <div class="j-name">Pak Joko · Keripik Singkong Sukabumi</div>
+    <div class="j-status" id="jStatus">Masih berjualan di warung sekitar rumah... hanya dikenal tetangga.</div>
+    <div class="j-stats">
+      <div class="j-s"><div class="j-s-val" id="jCust">15</div><div class="j-s-lbl">Pembeli/hari</div></div>
+      <div class="j-s"><div class="j-s-val" id="jReach">Lokal</div><div class="j-s-lbl">Jangkauan</div></div>
+      <div class="j-s"><div class="j-s-val" id="jTools">0/4</div><div class="j-s-lbl">Tool Digital</div></div>
+    </div>
+    <div class="j-omzet">
+      <div class="j-o-lbl">📈 Estimasi Omzet / Bulan</div>
+      <div class="j-o-val" id="jOmzet">Rp 1.500.000</div>
+    </div>
+  </div>
+
+  <div style="font-size:.86rem;font-weight:800;margin-bottom:12px">💡 Klik alat digital di bawah untuk diberikan ke Pak Joko:</div>
+
+  <div class="tool-grid">
+    <div class="tool-btn" id="t-shopee" onclick="useTool('shopee')">
+      <span class="t-ico">🛍️</span><span class="t-name">Buka Toko Shopee</span><span class="t-eff">+Jangkauan nasional</span>
+    </div>
+    <div class="tool-btn" id="t-tiktok" onclick="useTool('tiktok')">
+      <span class="t-ico">🎵</span><span class="t-name">TikTok Shop & Konten</span><span class="t-eff">+Viral & followers</span>
+    </div>
+    <div class="tool-btn" id="t-qris" onclick="useTool('qris')">
+      <span class="t-ico">📲</span><span class="t-name">Aktifkan QRIS</span><span class="t-eff">+Bayar cashless</span>
+    </div>
+    <div class="tool-btn" id="t-omni" onclick="useTool('omni')">
+      <span class="t-ico">🔄</span><span class="t-name">Sistem Omnichannel</span><span class="t-eff">+Semua saluran terpadu</span>
+    </div>
+  </div>
+  <div id="jokoMsg" class="banner"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════ KUIS ══════════════════════ -->
+<section class="sec reveal" id="kuis">
+  <div class="sec-hdr">
+    <span class="sec-badge">F · Uji Pemahaman</span>
+    <h2>Kuis Cepat! 🧠</h2>
+    <p class="sec-desc">20 soal pilihan ganda. Waktu <strong>20 detik</strong> per soal. Jawab sebelum timer habis!</p>
+  </div>
+
+  <div class="quiz-shell" id="quizShell">
+    <!-- START SCREEN -->
+    <div class="q-start" id="qStart">
+      <div style="font-size:3.5rem;margin-bottom:14px">🧠</div>
+      <h3>Siap Uji Kemampuan?</h3>
+      <p>20 soal · 20 detik per soal · Soal diacak tiap sesi · 10 XP per jawaban benar</p>
+      <div class="q-start-stats">
+        <div><div class="qss-v">20</div><div class="qss-l">Soal</div></div>
+        <div><div class="qss-v">⏱️ 20</div><div class="qss-l">Detik/soal</div></div>
+        <div><div class="qss-v">⭐</div><div class="qss-l">10 XP/benar</div></div>
+      </div>
+      <button class="btn-hero" style="margin:0 auto;display:inline-flex" onclick="startQuiz()">Mulai Kuis ▶</button>
+    </div>
+    <!-- GAME SCREEN -->
+    <div id="qGame" style="display:none">
+      <div class="q-meta">
+        <span class="q-prog-txt" id="qProg">Soal 1 / 20</span>
+        <div class="q-timer" id="qTimer">20</div>
+      </div>
+      <div class="q-pbar-bg"><div class="q-pbar" id="qPbar"></div></div>
+      <div class="q-txt" id="qTxt"></div>
+      <div class="q-opts" id="qOpts"></div>
+    </div>
+    <!-- RESULT SCREEN -->
+    <div id="qResult" style="display:none" class="q-result">
+      <span class="r-emo" id="rEmo">🏆</span>
+      <div class="r-score" id="rScore">0/20</div>
+      <div class="r-msg" id="rMsg">Kerja bagus!</div>
+      <div class="r-grid">
+        <div><div class="r-v" id="rBenar">0</div><div class="r-l">Benar ✅</div></div>
+        <div><div class="r-v" id="rSalah">0</div><div class="r-l">Salah ❌</div></div>
+        <div><div class="r-v" id="rXP">0</div><div class="r-l">XP Diraih ⭐</div></div>
+      </div>
+      <button class="btn-hero" style="margin:0 auto;display:inline-flex" onclick="retryQuiz()">🔀 Coba Lagi</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div style="font-size:1.8rem;margin-bottom:10px">🏪</div>
+  <div style="font-weight:800;font-size:.95rem;margin-bottom:4px">Teknologi Ritel Digital · Kelas XI Bisnis Ritel</div>
+  <div>Dibuat oleh <strong>Zaki Kelana Putra</strong> · NIM 1707625114</div>
+  <div style="margin-top:4px">Perencanaan Pengajaran — Khusus Pelajar Kinestetik 🤸</div>
+</footer>
+
+<!-- ════════════════════════════════════════════ SCRIPT ════════════════════════════════════════════ -->
+<script>
+// ────── XP SYSTEM ──────
+let xp = 0;
+const XP_MAX = 500;
+
+function addXP(n) {
+  xp = Math.min(xp + n, XP_MAX);
+  document.getElementById('xpFill').style.width = (xp / XP_MAX * 100) + '%';
+  document.getElementById('xpNum').textContent = xp;
+  const t = document.getElementById('xpToast');
+  t.textContent = '+' + n + ' XP ⭐';
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ────── SCROLL REVEAL ──────
+const revEls = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }), { threshold: .1 });
+revEls.forEach(e => ro.observe(e));
+
+// ────── NAV ACTIVE ──────
+const sIds = ['home','tujuan','fakta','pilar','transaksi','pakjoko','kuis'];
+const ntabs = document.querySelectorAll('.ntab');
+new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) ntabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + e.target.id));
+}), { threshold: .25 }).observe.bind(null);
+sIds.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) ntabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + e.target.id));
+  }), { threshold: .25 }).observe(el);
+});
+
+// ────── FLIP CARDS ──────
+const flipped = { prinsip: new Set(), pilar: new Set() };
+function flipCard(el, group, idx) {
+  el.classList.toggle('flipped');
+  if (el.classList.contains('flipped') && !flipped[group].has(idx)) {
+    flipped[group].add(idx);
+    addXP(5);
+    if (group === 'prinsip' && flipped.prinsip.size === 4) {
+      document.getElementById('prinsipDone').classList.add('show');
+      addXP(20);
+    }
+  }
+}
+
+// ────── FACT CARDS ──────
+const learnedFacts = new Set();
+function markFact(el, idx) {
+  if (learnedFacts.has(idx)) return;
+  learnedFacts.add(idx);
+  el.classList.add('learned');
+  document.getElementById('fn' + idx).textContent = '✓';
+  const pct = learnedFacts.size / 4 * 100;
+  document.getElementById('factBar').style.width = pct + '%';
+  document.getElementById('factTxt').textContent = learnedFacts.size + ' dari 4 fakta';
+  addXP(10);
+  if (learnedFacts.size === 4) launchConfetti();
+}
+
+// ────── SORT GAME ──────
+const chips = [
+  { id:'shopee', label:'🛍️ Shopee', zone:'ecom' },
+  { id:'tokopedia', label:'🟢 Tokopedia', zone:'ecom' },
+  { id:'lazada', label:'🔴 Lazada', zone:'ecom' },
+  { id:'blibli', label:'🔵 Blibli', zone:'ecom' },
+  { id:'tiktokshop', label:'🎵 TikTok Shop', zone:'social' },
+  { id:'igshop', label:'📸 Instagram Shop', zone:'social' },
+  { id:'qris', label:'📲 QRIS', zone:'payment' },
+  { id:'gopay', label:'💚 GoPay', zone:'payment' },
+  { id:'moka', label:'☁️ Moka', zone:'cloud' },
+  { id:'majoo', label:'⚙️ Majoo', zone:'cloud' },
+];
+let chipZone = {}; // id -> current zone or null
+let activeDrag = null;
+
+function initSort() {
+  chipZone = {};
+  document.getElementById('pool').innerHTML = '';
+  ['ecom','social','payment','cloud'].forEach(z => document.getElementById('zc-' + z).innerHTML = '');
+  document.getElementById('sortMsg').className = 'banner';
+
+  const shuffled = [...chips].sort(() => Math.random() - .5);
+  shuffled.forEach(c => createChip(c, document.getElementById('pool')));
+
+  // Zone drag events
+  document.querySelectorAll('.zone').forEach(zone => {
+    zone.ondragover = e => { e.preventDefault(); zone.classList.add('over'); };
+    zone.ondragleave = () => zone.classList.remove('over');
+    zone.ondrop = e => {
+      e.preventDefault(); zone.classList.remove('over');
+      if (activeDrag) dropChip(activeDrag, zone.dataset.zone);
+    };
+  });
+  // Pool drag events
+  const pool = document.getElementById('pool');
+  pool.ondragover = e => { e.preventDefault(); pool.style.background = 'var(--primary-lt)'; };
+  pool.ondragleave = () => pool.style.background = '';
+  pool.ondrop = e => {
+    e.preventDefault(); pool.style.background = '';
+    if (activeDrag) dropChip(activeDrag, null);
+  };
+}
+
+function createChip(c, parent) {
+  const el = document.createElement('div');
+  el.className = 'sort-chip';
+  el.id = 'chip-' + c.id;
+  el.textContent = c.label;
+  el.dataset.id = c.id;
+  el.dataset.zone = c.zone;
+  el.draggable = true;
+
+  // Desktop drag
+  el.ondragstart = () => { activeDrag = el; setTimeout(() => el.classList.add('dragging'), 0); };
+  el.ondragend = () => { el.classList.remove('dragging'); activeDrag = null; };
+
+  // Touch drag
+  let clone = null, origParent;
+  el.addEventListener('touchstart', ev => {
+    activeDrag = el; origParent = el.parentElement;
+    clone = el.cloneNode(true);
+    clone.style.cssText = 'position:fixed;z-index:9998;pointer-events:none;opacity:.85;transform:scale(1.07)';
+    document.body.appendChild(clone);
+    el.style.opacity = '.3';
+  }, { passive: true });
+
+  el.addEventListener('touchmove', ev => {
+    ev.preventDefault();
+    const t = ev.touches[0];
+    if (clone) { clone.style.left = (t.clientX - clone.offsetWidth / 2) + 'px'; clone.style.top = (t.clientY - clone.offsetHeight / 2) + 'px'; }
+  }, { passive: false });
+
+  el.addEventListener('touchend', ev => {
+    el.style.opacity = '1';
+    if (clone) { document.body.removeChild(clone); clone = null; }
+    const t = ev.changedTouches[0];
+    const under = document.elementsFromPoint(t.clientX, t.clientY);
+    for (const u of under) {
+      if (u.classList.contains('zone')) { dropChip(el, u.dataset.zone); activeDrag = null; return; }
+      if (u.id === 'pool') { dropChip(el, null); activeDrag = null; return; }
+    }
+    activeDrag = null;
+  }, { passive: true });
+
+  // Double-tap/click to cycle zones (accessibility)
+  let tapCount = 0;
+  el.addEventListener('click', () => {
+    tapCount++;
+    if (tapCount >= 2) {
+      tapCount = 0;
+      const order = [null,'ecom','social','payment','cloud'];
+      const cur = chipZone[c.id] || null;
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      dropChip(el, next);
+    } else { setTimeout(() => { tapCount = 0; }, 400); }
+  });
+
+  parent.appendChild(el);
+}
+
+function dropChip(el, zoneId) {
+  const id = el.dataset.id;
+  chipZone[id] = zoneId;
+  if (zoneId) {
+    document.getElementById('zc-' + zoneId).appendChild(el);
+  } else {
+    document.getElementById('pool').appendChild(el);
+  }
+  el.classList.remove('correct','wrong');
+}
+
+function checkSort() {
+  const placed = Object.keys(chipZone).filter(k => chipZone[k]);
+  if (placed.length < chips.length) {
+    showBanner('sortMsg', 'warn', '⚠️ Taruh semua platform ke dalam kategori dulu!'); return;
+  }
+  let ok = 0;
+  chips.forEach(c => {
+    const el = document.getElementById('chip-' + c.id);
+    el.classList.remove('correct','wrong');
+    if (chipZone[c.id] === c.zone) { el.classList.add('correct'); ok++; }
+    else el.classList.add('wrong');
+  });
+  if (ok === chips.length) {
+    showBanner('sortMsg', 'ok', '🎉 Semua benar! Kamu paham kategori platform digital! +50 XP');
+    addXP(50); launchConfetti();
+  } else {
+    showBanner('sortMsg', 'err', `📝 ${ok}/${chips.length} benar. Yang merah, coba pindahkan ke kotak lain!`);
+  }
+}
+
+function resetSort() { initSort(); }
+
+// ────── TRANSACTION REORDER ──────
+const STEPS = [
+  { id:1, ico:'📤', title:'Unggah Produk', desc:'Penjual mengunggah foto, deskripsi, dan harga ke platform.' },
+  { id:2, ico:'🔍', title:'Cari & Pilih Produk', desc:'Konsumen mencari, membandingkan harga dan ulasan.' },
+  { id:3, ico:'💳', title:'Pembayaran', desc:'Transfer, e-wallet, atau fitur PayLater.' },
+  { id:4, ico:'✅', title:'Verifikasi Sistem', desc:'Sistem memverifikasi pembayaran otomatis.' },
+  { id:5, ico:'📦', title:'Pengemasan & Kurir', desc:'Penjual mengemas dan menyerahkan ke jasa pengiriman.' },
+  { id:6, ico:'🚚', title:'Pengiriman', desc:'Barang dikirim, status dipantau real-time.' },
+  { id:7, ico:'⭐', title:'Terima Barang & Ulasan', desc:'Konsumen menerima barang dan memberi rating.' },
+];
+let currentSteps = [];
+let dragStep = null;
+
+function initSteps() { currentSteps = [...STEPS].sort(() => Math.random() - .5); renderSteps(); }
+function shuffleSteps() { currentSteps = [...STEPS].sort(() => Math.random() - .5); renderSteps(); document.getElementById('orderMsg').className = 'banner'; }
+function resetOrder() { shuffleSteps(); }
+
+function renderSteps() {
+  const list = document.getElementById('stepList');
+  list.innerHTML = '';
+  currentSteps.forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'ro-item';
+    el.dataset.id = s.id;
+    el.draggable = true;
+    el.innerHTML = `<span class="ro-hdl">☰</span><span class="ro-num">${i + 1}</span><span class="ro-ico">${s.ico}</span><div class="ro-txt"><div class="ro-ttl">${s.title}</div><div class="ro-dsc">${s.desc}</div></div>`;
+    // Desktop
+    el.ondragstart = () => { dragStep = el; setTimeout(() => el.classList.add('dragging'), 0); };
+    el.ondragend = () => { el.classList.remove('dragging'); dragStep = null; updateNums(); };
+    el.ondragover = ev => {
+      ev.preventDefault();
+      if (!dragStep || dragStep === el) return;
+      const mid = el.getBoundingClientRect().top + el.offsetHeight / 2;
+      ev.clientY < mid ? list.insertBefore(dragStep, el) : list.insertBefore(dragStep, el.nextSibling);
+    };
+    // Touch
+    let tClone = null;
+    el.addEventListener('touchstart', ev => {
+      dragStep = el; el.classList.add('dragging');
+      tClone = el.cloneNode(true);
+      tClone.style.cssText = `position:fixed;z-index:9998;pointer-events:none;opacity:.85;width:${el.offsetWidth}px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)`;
+      document.body.appendChild(tClone);
+    }, { passive: true });
+    el.addEventListener('touchmove', ev => {
+      ev.preventDefault();
+      const t = ev.touches[0];
+      if (tClone) { tClone.style.left = (t.clientX - tClone.offsetWidth / 2) + 'px'; tClone.style.top = (t.clientY - 28) + 'px'; }
+      const targets = document.elementsFromPoint(t.clientX, t.clientY);
+      for (const tg of targets) {
+        if (tg.classList.contains('ro-item') && tg !== dragStep) {
+          const mid = tg.getBoundingClientRect().top + tg.offsetHeight / 2;
+          t.clientY < mid ? list.insertBefore(dragStep, tg) : list.insertBefore(dragStep, tg.nextSibling);
+          break;
+        }
+      }
+    }, { passive: false });
+    el.addEventListener('touchend', () => {
+      if (tClone) { document.body.removeChild(tClone); tClone = null; }
+      el.classList.remove('dragging'); dragStep = null; updateNums();
+    }, { passive: true });
+    list.appendChild(el);
+  });
+}
+
+function updateNums() {
+  document.querySelectorAll('#stepList .ro-item').forEach((el, i) => el.querySelector('.ro-num').textContent = i + 1);
+}
+
+function checkOrder() {
+  const items = document.querySelectorAll('#stepList .ro-item');
+  let ok = 0;
+  items.forEach((el, i) => {
+    el.classList.remove('correct','wrong');
+    if (parseInt(el.dataset.id) === i + 1) { el.classList.add('correct'); ok++; }
+    else el.classList.add('wrong');
+  });
+  if (ok === STEPS.length) {
+    showBanner('orderMsg', 'ok', '🎉 Urutan 100% tepat! Kamu hafal alur transaksi digital! +50 XP');
+    addXP(50); launchConfetti();
+  } else {
+    showBanner('orderMsg', 'err', `📝 ${ok}/7 benar. Yang merah posisinya salah. Geser lagi!`);
+  }
+}
+
+// ────── PAK JOKO SIMULATOR ──────
+const TOOLS = {
+  shopee: { cust:'150+', reach:'Nasional 🇮🇩', status:'Pak Joko sudah buka toko di Shopee! Pembeli dari Sabang sampai Merauke bisa pesan!', omzet:'Rp 8.000.000', msg:'🛍️ Toko Shopee aktif! Pak Joko kini bisa dijangkau seluruh Indonesia.' },
+  tiktok: { cust:'600+', reach:'Viral 🔥', status:'Video keripik TikTok Pak Joko viral! Ribuan orang menonton dan pesan!', omzet:'Rp 28.000.000', msg:'🎵 TikTok Shop Pak Joko meledak! Konten =  pelanggan baru tiap hari.' },
+  qris: { cust:'800+', reach:'Digital 💳', status:'QRIS aktif! Pembeli bisa bayar scan QR, tanpa repot bawa uang tunai.', omzet:'Rp 35.000.000', msg:'📲 QRIS bikin transaksi makin mudah dan cepat! Omzet naik lagi.' },
+  omni: { cust:'2.000+', reach:'Omnichannel 🔄', status:'Warung fisik, Shopee, dan TikTok Shop kini terhubung dalam satu sistem!', omzet:'Rp 75.000.000', msg:'🔄 Sistem omnichannel aktif! Pak Joko kelola semua dari satu dashboard.' },
+};
+let usedTools = new Set();
+
+function useTool(id) {
+  if (usedTools.has(id)) return;
+  usedTools.add(id);
+  const e = TOOLS[id];
+  document.getElementById('jCust').textContent = e.cust;
+  document.getElementById('jReach').textContent = e.reach;
+  document.getElementById('jTools').textContent = usedTools.size + '/4';
+  document.getElementById('jOmzet').textContent = e.omzet;
+  document.getElementById('jStatus').textContent = e.status;
+  document.getElementById('jOmzet').style.animation = 'pop .4s ease';
+  setTimeout(() => document.getElementById('jOmzet').style.animation = '', 500);
+
+  const btn = document.getElementById('t-' + id);
+  btn.classList.add('used');
+  btn.innerHTML = `<span class="t-ico">✅</span><span class="t-name" style="color:var(--green)">${btn.querySelector('.t-name').textContent}</span><span class="t-eff" style="color:var(--green)">Aktif!</span>`;
+
+  showBanner('jokoMsg', 'ok', e.msg + ' +30 XP ⭐');
+  addXP(30);
+
+  if (usedTools.size === 4) {
+    document.getElementById('jAva').textContent = '🏆';
+    showBanner('jokoMsg', 'ok', '🎊 SELAMAT! Pak Joko kini pengusaha sukses nasional! Omzet naik 50x lipat dari warung kecilnya! +50 XP BONUS!');
+    addXP(50); launchConfetti();
+  }
+}
+
+// ────── QUIZ ──────
+const QS = [
+  { q:'E-commerce adalah kegiatan jual-beli yang dilakukan melalui...', o:['Toko fisik di mall','Platform digital di internet','Pasar tradisional','Supermarket'], a:1 },
+  { q:'TikTok Shop termasuk dalam kategori platform...', o:['E-Commerce murni','Social Commerce','Omnichannel','Kasir Cloud'], a:1 },
+  { q:'Omnichannel berarti...', o:['Hanya berjualan online','Hanya berjualan offline','Menyatukan semua saluran penjualan dalam satu sistem','Menggunakan satu platform saja'], a:2 },
+  { q:'QRIS adalah singkatan dari...', o:['Quick Retail Information System','Quick Response Code Indonesian Standard','Queue Registration Invoice Service','Quick Revenue Index System'], a:1 },
+  { q:'Langkah PERTAMA dalam alur transaksi digital adalah...', o:['Pembayaran oleh konsumen','Pengiriman barang','Penjual mengunggah produk','Verifikasi sistem otomatis'], a:2 },
+  { q:'Platform yang BUKAN termasuk marketplace e-commerce murni adalah...', o:['Shopee','Tokopedia','Instagram Shop','Lazada'], a:2 },
+  { q:'Keuntungan utama berjualan di platform digital adalah...', o:['Biaya lebih tinggi dari toko fisik','Pasar lebih terbatas','Menjangkau pelanggan lebih luas tanpa batas wilayah','Tidak bisa diakses 24 jam'], a:2 },
+  { q:'Apa yang membedakan social commerce dari e-commerce biasa?', o:['Social commerce tidak bisa transaksi online','Social commerce memanfaatkan media sosial dengan konten dan interaksi','Social commerce jauh lebih mahal','Social commerce hanya untuk perusahaan besar'], a:1 },
+  { q:'Teknologi kasir cloud seperti Moka dan Majoo digunakan untuk...', o:['Mengunggah produk ke marketplace','Mengelola transaksi ritel secara digital di toko fisik','Membuat konten TikTok','Mengatur jasa pengiriman barang'], a:1 },
+  { q:'Pak Joko meningkatkan omzetnya dengan cara...', o:['Membuka lebih banyak warung fisik saja','Memanfaatkan Shopee, TikTok Shop, dan QRIS','Menjual hanya di pasar tradisional','Menurunkan harga jauh di bawah modal'], a:1 },
+  { q:'Yang BUKAN contoh pembayaran cashless digital adalah...', o:['GoPay','OVO','DANA','Uang tunai kertas'], a:3 },
+  { q:'"Ritel Fisik: Adaptasi atau Mati" menunjukkan bahwa...', o:['Toko online tidak menguntungkan','Ritel offline tidak perlu berubah sama sekali','Toko fisik harus beradaptasi dengan teknologi digital','Mall akan selalu ramai seperti dulu'], a:2 },
+  { q:'Generasi Z lebih memilih belanja online karena...', o:['Tidak punya waktu sama sekali','Bisa membandingkan harga banyak toko dari ponsel dengan cepat','Tidak ada toko fisik di sekitar mereka','Harga online selalu 100% lebih murah'], a:1 },
+  { q:'Instagram Shop termasuk dalam kategori...', o:['E-Commerce murni','Social Commerce','Omnichannel','Kasir Cloud'], a:1 },
+  { q:'Apa yang dimaksud dengan fitur PayLater?', o:['Membayar di muka sebelum barang dikirim','Membayar tunai saat barang tiba','Membayar belakangan seperti kredit digital','Tidak perlu membayar sama sekali'], a:2 },
+  { q:'Shopee termasuk contoh dari kategori...', o:['Social Commerce','E-Commerce','Omnichannel','Kasir Cloud'], a:1 },
+  { q:'Manfaat sistem omnichannel bagi pelanggan adalah...', o:['Harus memilih antara online ATAU offline','Dapat beli online dan mengambil di toko fisik (click & collect)','Tidak bisa belanja dari rumah','Lebih sulit melacak status pesanan'], a:1 },
+  { q:'Indonesia menggunakan standar QR code pembayaran nasional yang disebut...', o:['GoPay Standard','OVO Code','QRIS','PayPal ID'], a:2 },
+  { q:'Social commerce menggabungkan jual-beli dengan...', o:['Pengiriman ekspres gratis','Konten hiburan dan interaksi sosial di media sosial','Penjualan offline di pasar','Diskon besar-besaran selalu'], a:1 },
+  { q:'Dampak positif teknologi ritel digital bagi UMKM seperti Pak Joko adalah...', o:['Meningkatkan biaya produksi secara drastis','Mempersempit pasar ke lokal saja','Memperluas jangkauan pasar ke seluruh Indonesia','Mempersulit proses pembayaran pelanggan'], a:2 },
+];
+
+let qData = [], qIdx = 0, qScore = 0, qTimer = null, qTime = 20, qAnswered = false;
+
+function startQuiz() {
+  qData = [...QS].sort(() => Math.random() - .5);
+  qIdx = 0; qScore = 0;
+  document.getElementById('qStart').style.display = 'none';
+  document.getElementById('qGame').style.display = 'block';
+  document.getElementById('qResult').style.display = 'none';
+  showQ();
+}
+
+function showQ() {
+  qAnswered = false; qTime = 20;
+  const q = qData[qIdx];
+  document.getElementById('qProg').textContent = `Soal ${qIdx + 1} / ${qData.length}`;
+  document.getElementById('qPbar').style.width = (qIdx / qData.length * 100) + '%';
+  document.getElementById('qTxt').textContent = q.q;
+
+  const tim = document.getElementById('qTimer');
+  tim.className = 'q-timer'; tim.textContent = qTime;
+
+  const opts = document.getElementById('qOpts');
+  opts.innerHTML = '';
+  ['A','B','C','D'].forEach((ltr, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-opt';
+    btn.innerHTML = `<span class="opt-ltr">${ltr}</span>${q.o[i]}`;
+    btn.onclick = () => pickQ(i, btn);
+    opts.appendChild(btn);
+  });
+
+  clearInterval(qTimer);
+  qTimer = setInterval(() => {
+    qTime--;
+    tim.textContent = qTime;
+    if (qTime <= 7) tim.className = 'q-timer warn';
+    if (qTime <= 3) tim.className = 'q-timer danger';
+    if (qTime <= 0) { clearInterval(qTimer); if (!qAnswered) timeoutQ(); }
+  }, 1000);
+}
+
+function pickQ(idx, btn) {
+  if (qAnswered) return;
+  qAnswered = true; clearInterval(qTimer);
+  const q = qData[qIdx];
+  const allOpts = document.querySelectorAll('.q-opt');
+  allOpts.forEach(o => { o.disabled = true; });
+  if (idx === q.a) { btn.classList.add('ok'); qScore++; addXP(10); }
+  else { btn.classList.add('bad'); allOpts[q.a].classList.add('rev'); }
+  setTimeout(nextQ, 1300);
+}
+
+function timeoutQ() {
+  qAnswered = true;
+  const allOpts = document.querySelectorAll('.q-opt');
+  allOpts.forEach(o => o.disabled = true);
+  allOpts[qData[qIdx].a].classList.add('rev');
+  setTimeout(nextQ, 1300);
+}
+
+function nextQ() { qIdx++; qIdx < qData.length ? showQ() : endQuiz(); }
+
+function endQuiz() {
+  clearInterval(qTimer);
+  document.getElementById('qGame').style.display = 'none';
+  document.getElementById('qResult').style.display = 'block';
+  const pct = qScore / qData.length;
+  let emo, msg;
+  if (pct >= .9)  { emo='🏆'; msg='Luar biasa! Kamu ahli Ritel Digital sejati!'; launchConfetti(); }
+  else if (pct >= .7) { emo='⭐'; msg='Bagus sekali! Pemahamanmu sudah sangat baik!'; }
+  else if (pct >= .5) { emo='📚'; msg='Lumayan! Ulangi materi yang kurang, ya!'; }
+  else { emo='💪'; msg='Jangan menyerah! Baca lagi materinya dan coba ulang!'; }
+  document.getElementById('rEmo').textContent = emo;
+  document.getElementById('rScore').textContent = qScore + ' / ' + qData.length;
+  document.getElementById('rMsg').textContent = msg;
+  document.getElementById('rBenar').textContent = qScore;
+  document.getElementById('rSalah').textContent = qData.length - qScore;
+  document.getElementById('rXP').textContent = qScore * 10;
+}
+
+function retryQuiz() {
+  document.getElementById('qResult').style.display = 'none';
+  document.getElementById('qStart').style.display = 'block';
+}
+
+// ────── CONFETTI ──────
+function launchConfetti() {
+  const cv = document.getElementById('confetti-canvas');
+  const ctx = cv.getContext('2d');
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  const colors = ['#4F46E5','#F59E0B','#10B981','#7C3AED','#EF4444','#0D9488','#F97316'];
+  const pieces = Array.from({ length: 100 }, () => ({
+    x: Math.random() * cv.width, y: -20,
+    w: 8 + Math.random() * 8, h: 4 + Math.random() * 4,
+    c: colors[Math.floor(Math.random() * colors.length)],
+    vx: (Math.random() - .5) * 4.5, vy: 3 + Math.random() * 4,
+    r: Math.random() * 360, rv: (Math.random() - .5) * 9,
+  }));
+  let f = 0;
+  const animate = () => {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    pieces.forEach(p => {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * Math.PI / 180);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+      p.x += p.vx; p.y += p.vy; p.r += p.rv; p.vy += .06;
+    });
+    if (++f < 140) requestAnimationFrame(animate);
+    else ctx.clearRect(0, 0, cv.width, cv.height);
+  };
+  animate();
+}
+
+// ────── BANNER HELPER ──────
+function showBanner(id, type, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = `banner banner-${type} show`;
+}
+
+document.querySelectorAll('.card,.fc').forEach(card=>{
+
+card.addEventListener('mousemove',e=>{
+
+const rect=card.getBoundingClientRect();
+
+const x=e.clientX-rect.left;
+const y=e.clientY-rect.top;
+
+const rotateY=(x-rect.width/2)/18;
+const rotateX=-(y-rect.height/2)/18;
+
+card.style.transform=
+`perspective(1000px)
+ rotateX(${rotateX}deg)
+ rotateY(${rotateY}deg)
+ scale(1.03)`;
+});
+
+card.addEventListener('mouseleave',()=>{
+card.style.transform='perspective(1000px) rotateX(0) rotateY(0)';
+});
+
+if(score===100){
+
+confetti({
+particleCount:250,
+spread:180,
+origin:{y:.6}
+});
+
+unlockAchievement("Retail Grandmaster");
+}
+
+});
+
+// ────── INIT ──────
+initSort();
+initSteps();
+</script>
+</body>
+</html>
